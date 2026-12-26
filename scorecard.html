@@ -388,7 +388,7 @@ function heroBox(label, value, sub, color, status, pct) {
 const _PLAN_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function parsePlanWorkout(raw) {
   if (!raw || raw === 'Rest') return null;
-  const typeMatch = raw.match(/^(Easy|LSD|B2B|Tempo|Race-Sim|Night|Walk|Strength)/);
+  const typeMatch = raw.match(/^(Easy|LSD|B2B|Tempo|Race-Sim|Night|Walk|Strength|RACE)/);
   const distMatch = raw.match(/\s(\d+(?:\.\d+)?)$/);
   return { type: typeMatch ? typeMatch[1] : 'Run', name: raw, dist: distMatch ? distMatch[1] : '' };
 }

@@ -7,7 +7,7 @@ Personal training dashboard and HIIT workout generator, hosted on GitHub Pages.
 ## Features
 
 - **Dashboard** — Connects to Strava, shows activity stats, pace trend chart, calendar, and route map. AI-generates a personalized 7-day training plan.
-- **Planner** — 25-week training plan targeting Greensprings 24 (100 miles, Oct 24 2026). AI-tunes the current week based on recent Strava activity and weather.
+- **Planner** — 15-week training plan targeting the James River 50 (50 miles, Apr 10 2027). AI-tunes the current week based on recent Strava activity and weather.
 - **Scorecard** — Weekly plan vs. actual mileage breakdown with streak tracking.
 - **HIIT Generator** — AI-generates CrossFit-style workouts based on time available and focus area (upper/lower/full body). Tracks workout history and avoids repeating recent sessions.
 

@@ -109,46 +109,41 @@ function saveWeeklyGoal(miles) {
 }
 
 // ── TRAINING PLAN ─────────────────────────────────────────
-// 19-week plan, Week 1 = Jun 7 2026, Race = Oct 24 2026
-const TRAINING_PLAN_START = new Date('2026-06-07T00:00:00');
+// 15-week plan, Week 1 = Dec 27 2026, Race = James River 50, Apr 10 2027
+// Single source of truth: planner.html and scorecard.html both read this.
+const TRAINING_PLAN_START = new Date('2026-12-27T00:00:00');
 const TRAINING_PLAN = [
-  // BASE PHASE (Wk 1-6, Jun 7 – Jul 18)
-  {phase:'base',          miles:34,  key:'Entry base week',              workouts:{Sun:'Rest',Mon:'Easy 5',Tue:'Rest',Wed:'Easy 6',Thu:'Easy 8',Fri:'Rest',Sat:'LSD 15',    focus:'Establish your base. All runs fully conversational. Lock in your routine and run days.'}},
-  {phase:'base',          miles:41,  key:'Build long run',               workouts:{Sun:'Rest',Mon:'Easy 5',Tue:'Rest',Wed:'Easy 8',Thu:'Easy 10',Fri:'Rest',Sat:'LSD 18',   focus:'First real long run. Practice eating every 4 miles. Time on feet over pace.'}},
-  {phase:'base',          miles:44,  key:'LSD 20 milestone',             workouts:{Sun:'Rest',Mon:'Easy 6',Tue:'Rest',Wed:'Easy 8',Thu:'Easy 10',Fri:'Rest',Sat:'LSD 20',   focus:'First 20-miler. Carry full nutrition and hydration. Run to finish, not pace.'}},
-  {phase:'base',          miles:50,  key:'Push to 22 long',              workouts:{Sun:'Rest',Mon:'Easy 6',Tue:'Rest',Wed:'Easy 10',Thu:'Easy 12',Fri:'Rest',Sat:'LSD 22',  focus:'50-mile week. Strong foundation. Stay patient on the long run — save energy for the back half.'}},
-  {phase:'base',          miles:58,  key:'Medium-long + LSD 25',         workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Easy 10',Thu:'Easy 15',Fri:'Rest',Sat:'LSD 25',  focus:'First 25-miler. Thursday is medium-long effort — not a recovery jog. Fuel every 45–60 min.'}},
-  {phase:'base',          miles:43,  key:'Recovery week',                workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Easy 10',Thu:'Easy 10',Fri:'Rest',Sat:'LSD 15',  focus:'Pull back. Let your legs absorb the last 5 weeks. Sleep more than usual.'}},
-  // BUILD PHASE (Wk 7-8, Jul 19 – Aug 1)
-  {phase:'build',         miles:65,  key:'LSD 28 — biggest easy week',   workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 12',Thu:'Easy 15',Fri:'Rest',Sat:'LSD 28', focus:'Biggest run so far. Treat the 28 as a race preview. Eat/drink exactly what you will on Oct 24.'}},
-  {phase:'build',         miles:50,  key:'First meaningful stack',        workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Easy 12',Thu:'Rest',Fri:'LSD 20',Sat:'B2B 10',  focus:'First back-to-back. Long run Friday, recovery run Saturday simulates race-day fatigue. Stay easy Saturday.'}},
-  // ULTRA-SPECIFIC PHASE (Wk 9-12, Aug 2 – Aug 29)
-  {phase:'race-specific', miles:54,  key:'Stack 20+12',                  workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 12',Thu:'Rest',Fri:'LSD 20',Sat:'B2B 12', focus:'Running on tired legs is the most race-specific training you can do. Saturday B2B should feel controlled.'}},
-  {phase:'race-specific', miles:62,  key:'Stack 25+12',                  workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 15',Thu:'Rest',Fri:'LSD 25',Sat:'B2B 12', focus:'Wednesday is medium-long effort. The 25+12 weekend stack is your first serious race simulation.'}},
-  {phase:'race-specific', miles:65,  key:'Stack 30+10',                  workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 15',Thu:'Rest',Fri:'LSD 30',Sat:'B2B 10', focus:'30 miles in one run. Expect to walk sections — that is correct and race-specific. Fuel every loop.'}},
-  {phase:'build',         miles:48,  key:'Recovery — stack 20+10',       workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Easy 10',Thu:'Rest',Fri:'LSD 20',Sat:'B2B 10',  focus:'Recovery week. Stack is lighter — let your body consolidate the ultra-specific gains.'}},
-  // PEAK PHASE (Wk 13-16, Aug 30 – Sep 26)
-  {phase:'peak',          miles:70,  key:'Stack 30+15',                  workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 15',Thu:'Rest',Fri:'LSD 30',Sat:'B2B 15', focus:'30+15 is 45 miles across two days. Your legs will feel this week. That is the training effect.'}},
-  {phase:'peak',          miles:70,  key:'Stack 35+10 — biggest single run', workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 15',Thu:'Rest',Fri:'LSD 35',Sat:'B2B 10', focus:'35 miles — your longest training run. This is your mental benchmark. You can do this. Stay fueled.'}},
-  {phase:'peak',          miles:75,  key:'Stack 25+20 — 45mi in two days', workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 20',Thu:'Rest',Fri:'LSD 25',Sat:'B2B 20', focus:'Most important week of the plan. 45 miles Fri–Sat. Wednesday medium-long is your biggest midweek ever.'}},
-  {phase:'peak',          miles:70,  key:'Final peak — stack 30+15',     workouts:{Sun:'Rest',Mon:'Easy 10',Tue:'Rest',Wed:'Easy 15',Thu:'Rest',Fri:'LSD 30',Sat:'B2B 15', focus:'Final peak block. Wear your race kit. Practice your walk/run intervals on the Saturday B2B.'}},
-  // TAPER (Wk 17-19, Sep 27 – Oct 17)
-  {phase:'taper',         miles:33,  key:'Begin taper',                  workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Easy 10',Thu:'Rest',Fri:'Rest',Sat:'LSD 15',    focus:'Taper begins. Legs may feel heavy or sluggish — both normal. Do not add miles. Trust your training.'}},
-  {phase:'taper',         miles:24,  key:'Deep taper',                   workouts:{Sun:'Rest',Mon:'Easy 6',Tue:'Rest',Wed:'Easy 8',Thu:'Rest',Fri:'Rest',Sat:'Easy 10',    focus:'Cut volume aggressively. You will feel sluggish. That is the taper. Do not add miles. Finalize gear.'}},
-  {phase:'taper',         miles:11,  key:'Race week shakeout',           workouts:{Sun:'Rest',Mon:'Easy 4',Tue:'Rest',Wed:'Easy 4',Thu:'Easy 3',Fri:'Rest',Sat:'Rest',     focus:'Final shakeout. Legs charged. Drop bags packed. Headlamp charged. Race starts Oct 24 at 8am.'}},
-  // RACE (W20)
-  {phase:'race',          miles:100, key:'GREENSPRINGS 24',              workouts:{Sun:'Rest',Mon:'Rest',Tue:'Rest',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'RACE DAY 🏁',    focus:'Race day Oct 24. Goal: 100 miles / ~45 loops. Start slow, run/walk from mile 1, fuel every loop.'}},
+  {phase:'base', miles:15, key:'Restart: Monday night long run', workouts:{Sun:'Rest',Mon:'LSD 8',Tue:'Easy 3',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'Easy 4', focus:'Settle into the rhythm. Long run Monday night at 8pm, short easy run Tuesday, hilly trails on Saturday.'}},
+  {phase:'base', miles:18, key:'Long run 10', workouts:{Sun:'Rest',Mon:'LSD 10',Tue:'Easy 3',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'Easy 5', focus:'All easy, fully conversational. Skip Tuesday if you slept badly after the late finish.'}},
+  {phase:'base', miles:22, key:'Long run 12', workouts:{Sun:'Rest',Mon:'LSD 12',Tue:'Easy 4',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'Easy 6', focus:'Start practicing fuel. Aim for 50–70g of carbs an hour on every run over 90 minutes.'}},
+  {phase:'base', miles:26, key:'Long run 14', workouts:{Sun:'Rest',Mon:'LSD 14',Tue:'Easy 5',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 4', focus:'Hike the climbs from the start. Race day will need it.'}},
+  {phase:'base', miles:20, key:'Easy week', workouts:{Sun:'Rest',Mon:'LSD 10',Tue:'Easy 4',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'Easy 6', focus:'Recovery week. Do not make up missed miles.'}},
+  {phase:'build', miles:29, key:'Long run 16', workouts:{Sun:'Rest',Mon:'LSD 16',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 4', focus:'Back to your spring 2026 long-run range. Keep it easy and keep eating.'}},
+  {phase:'build', miles:33, key:'Long run 18', workouts:{Sun:'Rest',Mon:'LSD 18',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 5', focus:'Matches your biggest recorded week of 2026. Protect sleep.'}},
+  {phase:'build', miles:35, key:'Long run 20: 7pm start', workouts:{Sun:'Rest',Mon:'LSD 20',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 5', focus:'Start by 7pm. Expect about 4 hours, so carry full nutrition and a headlamp.'}},
+  {phase:'build', miles:27, key:'Easy week', workouts:{Sun:'Rest',Mon:'LSD 12',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 5', focus:'Recovery week. Absorb the build before the peak block.'}},
+  {phase:'peak', miles:37, key:'Long run 22: 7pm start', workouts:{Sun:'Rest',Mon:'LSD 22',Tue:'Easy 8',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 4', focus:'Start by 7pm. Tuesday on tired legs is the point, but keep it slow.'}},
+  {phase:'peak', miles:40, key:'CHECKPOINT: long run 24, 7pm start', workouts:{Sun:'Rest',Mon:'LSD 24',Tue:'Easy 8',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 5', focus:'Checkpoint week. If you cannot finish the 24 healthy, switch to the 50K on April 10.'}},
+  {phase:'peak', miles:36, key:'28 on SATURDAY, in daylight', workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'LSD 28', focus:'Dress rehearsal on Saturday. Use hilly trails, a morning start, race shoes and race food.'}},
+  {phase:'taper', miles:26, key:'Easy week', workouts:{Sun:'Easy 6',Mon:'Rest',Tue:'Easy 5',Wed:'Rest',Thu:'Easy 5',Fri:'Rest',Sat:'Easy 10', focus:'Recover from the 28. No Monday long run this week.'}},
+  {phase:'taper', miles:28, key:'Last long run 16', workouts:{Sun:'Rest',Mon:'LSD 16',Tue:'Easy 4',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'Easy 8', focus:'Last long run. Finalize shoes, food and drop bag.'}},
+  {phase:'race', miles:54, key:'JAMES RIVER 50', workouts:{Sun:'Rest',Mon:'Easy 4',Tue:'Rest',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'RACE 50', focus:'Race day April 10, 8am at James River State Park. Five 10-mile loops, 16-hour cutoff, hike every climb.'}},
 ];
 
+// Rounded because a daylight-saving change makes a week an hour short or long
+function planWeekIndex(weekStart) {
+  const days = Math.round((weekStart.getTime() - TRAINING_PLAN_START.getTime()) / (24 * 3600 * 1000));
+  return Math.floor(days / 7);
+}
+
 function getPlanWeekForDate(weekStart) {
-  const msSinceStart = weekStart.getTime() - TRAINING_PLAN_START.getTime();
-  const weekIdx = Math.floor(msSinceStart / (7 * 24 * 3600 * 1000));
+  const weekIdx = planWeekIndex(weekStart);
   if (weekIdx < 0 || weekIdx >= TRAINING_PLAN.length) return null;
   return { weekNum: weekIdx + 1, weekIdx, ...TRAINING_PLAN[weekIdx] };
 }
 
 // Clear stale planned_workouts whenever the plan changes — runs on every page
-const _PLAN_VERSION = '2026-06-07-v2';
+const _PLAN_VERSION = '2026-12-27-v1';
 if (localStorage.getItem('plan_version') !== _PLAN_VERSION) {
   localStorage.removeItem('planned_workouts');
   localStorage.setItem('plan_version', _PLAN_VERSION);

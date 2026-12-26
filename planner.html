@@ -186,9 +186,9 @@
   <!-- MACRO PLAN TABLE -->
   <div class="panel">
     <div class="panel-header">
-      <span class="panel-title">19-Week Training Plan</span>
+      <span class="panel-title">15-Week Training Plan</span>
       <div style="display:flex;gap:0.75rem;align-items:center">
-        <span class="panel-badge">Race: Oct 24, 2026</span>
+        <span class="panel-badge">James River 50 · Apr 10, 2027</span>
         <button class="btn-ghost" style="padding:0.35rem 0.875rem;font-size:0.75rem" onclick="lockAllWeeks()" id="lock-all-btn">⬇ Lock Full Plan</button>
 <button class="btn-primary" style="padding:0.35rem 0.875rem;font-size:0.75rem" onclick="generateWeekWithAI()">✦ AI Tune This Week</button>
       </div>
@@ -216,7 +216,7 @@
   <div class="panel" id="base-recap-panel" style="display:none;margin-bottom:1.5rem">
     <div class="panel-header">
       <span class="panel-title">Base Phase · Plan vs Strava</span>
-      <span class="panel-badge">Weeks 1–6 · Jun 7 – Jul 18</span>
+      <span class="panel-badge">Weeks 1–5 · Dec 27 – Jan 30</span>
     </div>
     <div style="display:grid;grid-template-columns:70px 130px 70px 1fr 80px;gap:0.75rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em">
       <span>Week</span><span>Dates</span><span>Phase</span><span>Miles</span><span>Status</span>
@@ -262,6 +262,7 @@
           <option value="Night">Night Run</option>
           <option value="Walk">Walk/Hike</option>
           <option value="Strength">Strength</option>
+          <option value="RACE">Race Day</option>
           <option value="Rest">Rest Day</option>
         </select>
       </div>
@@ -294,103 +295,15 @@
 <script src="local-config.js" onerror="void 0"></script>
 <script src="nav.js"></script>
 <script>
-const RACE_DATE = new Date('2026-10-24T08:00:00');
+const RACE_DATE = new Date('2027-04-10T08:00:00');
 const LAT = 37.5407, LON = -77.4360;
 let weatherData = {};
 let weatherHourly = null;
 let openWeekIdx = null;
 let editingDate = null;
 
-// ── TRAINING PLAN (19 weeks, race Oct 24 2026) ────────────
-// Week 1 starts Jun 7 2026
-const PLAN = [
-  // BASE PHASE (Wk 1-6, Jun 7 – Jul 18)
-  {phase:'base', miles:34, key:'Entry base week', workouts:{
-    Sun:'Rest', Mon:'Easy 5', Tue:'Rest', Wed:'Easy 6', Thu:'Easy 8', Fri:'Rest', Sat:'LSD 15',
-    focus:'Establish your base. All runs fully conversational. Lock in your routine and run days.'
-  }},
-  {phase:'base', miles:41, key:'Build long run', workouts:{
-    Sun:'Rest', Mon:'Easy 5', Tue:'Rest', Wed:'Easy 8', Thu:'Easy 10', Fri:'Rest', Sat:'LSD 18',
-    focus:'First real long run. Practice eating every 4 miles. Time on feet over pace.'
-  }},
-  {phase:'base', miles:44, key:'LSD 20 milestone', workouts:{
-    Sun:'Rest', Mon:'Easy 6', Tue:'Rest', Wed:'Easy 8', Thu:'Easy 10', Fri:'Rest', Sat:'LSD 20',
-    focus:'First 20-miler. Carry full nutrition and hydration. Run to finish, not pace.'
-  }},
-  {phase:'base', miles:50, key:'Push to 22 long', workouts:{
-    Sun:'Rest', Mon:'Easy 6', Tue:'Rest', Wed:'Easy 10', Thu:'Easy 12', Fri:'Rest', Sat:'LSD 22',
-    focus:'50-mile week. Strong foundation. Stay patient on the long run — save energy for the back half.'
-  }},
-  {phase:'base', miles:58, key:'Medium-long + LSD 25', workouts:{
-    Sun:'Rest', Mon:'Easy 8', Tue:'Rest', Wed:'Easy 10', Thu:'Easy 15', Fri:'Rest', Sat:'LSD 25',
-    focus:'First 25-miler. Thursday is medium-long effort — not a recovery jog. Fuel every 45–60 min.'
-  }},
-  {phase:'base', miles:43, key:'Recovery week', workouts:{
-    Sun:'Rest', Mon:'Easy 8', Tue:'Rest', Wed:'Easy 10', Thu:'Easy 10', Fri:'Rest', Sat:'LSD 15',
-    focus:'Pull back. Let your legs absorb the last 5 weeks. Sleep more than usual.'
-  }},
-  // BUILD PHASE (Wk 7-8, Jul 19 – Aug 1)
-  {phase:'build', miles:65, key:'LSD 28 — biggest easy week', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 12', Thu:'Easy 15', Fri:'Rest', Sat:'LSD 28',
-    focus:'Biggest run so far. Treat the 28 as a race preview. Eat/drink exactly what you will on Oct 24.'
-  }},
-  {phase:'build', miles:50, key:'First meaningful stack', workouts:{
-    Sun:'Rest', Mon:'Easy 8', Tue:'Rest', Wed:'Easy 12', Thu:'Rest', Fri:'LSD 20', Sat:'B2B 10',
-    focus:'First back-to-back. Long run Friday, recovery run Saturday simulates race-day fatigue. Stay easy Saturday.'
-  }},
-  // ULTRA-SPECIFIC PHASE (Wk 9-12, Aug 2 – Aug 29)
-  {phase:'race-specific', miles:54, key:'Stack 20+12', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 12', Thu:'Rest', Fri:'LSD 20', Sat:'B2B 12',
-    focus:'Running on tired legs is the most race-specific training you can do. Saturday B2B should feel controlled.'
-  }},
-  {phase:'race-specific', miles:62, key:'Stack 25+12', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 15', Thu:'Rest', Fri:'LSD 25', Sat:'B2B 12',
-    focus:'Wednesday is medium-long effort. The 25+12 weekend stack is your first serious race simulation.'
-  }},
-  {phase:'race-specific', miles:65, key:'Stack 30+10', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 15', Thu:'Rest', Fri:'LSD 30', Sat:'B2B 10',
-    focus:'30 miles in one run. Expect to walk sections — that is correct and race-specific. Fuel every loop.'
-  }},
-  {phase:'build', miles:48, key:'Recovery — stack 20+10', workouts:{
-    Sun:'Rest', Mon:'Easy 8', Tue:'Rest', Wed:'Easy 10', Thu:'Rest', Fri:'LSD 20', Sat:'B2B 10',
-    focus:'Recovery week. Stack is lighter — let your body consolidate the ultra-specific gains.'
-  }},
-  // PEAK PHASE (Wk 13-16, Aug 30 – Sep 26)
-  {phase:'peak', miles:70, key:'Stack 30+15', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 15', Thu:'Rest', Fri:'LSD 30', Sat:'B2B 15',
-    focus:'30+15 is 45 miles across two days. Your legs will feel this week. That is the training effect.'
-  }},
-  {phase:'peak', miles:70, key:'Stack 35+10 — biggest single run', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 15', Thu:'Rest', Fri:'LSD 35', Sat:'B2B 10',
-    focus:'35 miles — your longest training run. This is your mental benchmark. You can do this. Stay fueled.'
-  }},
-  {phase:'peak', miles:75, key:'Stack 25+20 — 45mi in two days', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 20', Thu:'Rest', Fri:'LSD 25', Sat:'B2B 20',
-    focus:'Most important week of the plan. 45 miles Fri–Sat. Wednesday medium-long is your biggest midweek ever.'
-  }},
-  {phase:'peak', miles:70, key:'Final peak — stack 30+15', workouts:{
-    Sun:'Rest', Mon:'Easy 10', Tue:'Rest', Wed:'Easy 15', Thu:'Rest', Fri:'LSD 30', Sat:'B2B 15',
-    focus:'Final peak block. Wear your race kit. Practice your walk/run intervals on the Saturday B2B.'
-  }},
-  // TAPER (Wk 17-19, Sep 27 – Oct 17)
-  {phase:'taper', miles:33, key:'Begin taper', workouts:{
-    Sun:'Rest', Mon:'Easy 8', Tue:'Rest', Wed:'Easy 10', Thu:'Rest', Fri:'Rest', Sat:'LSD 15',
-    focus:'Taper begins. Legs may feel heavy or sluggish — both normal. Do not add miles. Trust your training.'
-  }},
-  {phase:'taper', miles:24, key:'Deep taper', workouts:{
-    Sun:'Rest', Mon:'Easy 6', Tue:'Rest', Wed:'Easy 8', Thu:'Rest', Fri:'Rest', Sat:'Easy 10',
-    focus:'Cut volume aggressively. You will feel sluggish. That is the taper. Do not add miles. Finalize gear.'
-  }},
-  {phase:'taper', miles:11, key:'Race week shakeout', workouts:{
-    Sun:'Rest', Mon:'Easy 4', Tue:'Rest', Wed:'Easy 4', Thu:'Easy 3', Fri:'Rest', Sat:'Rest',
-    focus:'Final shakeout. Legs charged. Drop bags packed. Headlamp charged. Race starts Oct 24 at 8am.'
-  }},
-  // RACE WEEK (Oct 18-24)
-  {phase:'race', miles:100, key:'GREENSPRINGS 24', workouts:{
-    Sun:'Rest', Mon:'Rest', Tue:'Rest', Wed:'Rest', Thu:'Rest', Fri:'Rest', Sat:'RACE DAY 🏁',
-    focus:'Race day Oct 24. Goal: 100 miles / ~45 loops. Start slow, run/walk from mile 1, fuel every loop.'
-  }},
-];
+// ── TRAINING PLAN (defined in nav.js) ─────────────────────
+const PLAN = TRAINING_PLAN;
 
 const PHASES = {
   base: { label: 'Base', color: 'var(--accent3)', cls: 'base' },
@@ -401,8 +314,7 @@ const PHASES = {
   race: { label: 'Race Week', color: 'var(--accent)', cls: 'race' },
 };
 
-// Week 1 = Jun 7 2026
-const PLAN_START = new Date('2026-06-07T00:00:00');
+const PLAN_START = TRAINING_PLAN_START;
 
 function getWeekStart(weekIdx) {
   const d = new Date(PLAN_START);
@@ -419,13 +331,13 @@ function fmtShort(d) { return d.toLocaleDateString('en-US', {month:'short',day:'
 
 function currentWeekIdx() {
   const today = new Date(); today.setHours(0,0,0,0);
-  const diff = Math.floor((today - PLAN_START) / (7*24*3600*1000));
+  const diff = planWeekIndex(today);
   return Math.max(0, Math.min(diff, PLAN.length - 1));
 }
 
 // ── PHASE TABS ────────────────────────────────────────────
 function renderPhaseTabs() {
-  const phases = ['all','base','build','peak','race-specific','taper','race'];
+  const phases = ['all','base','build','peak','taper','race'];
   const curIdx = currentWeekIdx();
   const curPhase = PLAN[curIdx]?.phase;
   document.getElementById('phase-nav').innerHTML = phases.map(p => {
@@ -815,17 +727,19 @@ CRITICAL RULE: You must schedule EXACTLY the runs listed under "Runs to schedule
 
 SCHEDULING RULES:
 - Weekdays (Mon–Fri): runs may START in the early morning window (3–6am) OR the evening window (starting at 7pm). Pick whichever is cooler, lower humidity, and rain-free at the start time.
-- Weekends (Sat–Sun): early morning start ONLY (3–6am). No evening runs on weekends.
-- Long runs and back-to-back stacks should be placed on weekdays whenever possible.
+- Weekends (Sat–Sun): morning start ONLY. No evening runs on weekends.
+- Keep long runs on the day listed. Monday long runs start in the evening: 7pm for 20 miles or more, otherwise 8pm.
+- A Saturday long run or race is a daylight run: start between 7am and 8am.
 - Evening starts on long runs are fine — the athlete is comfortable running through the night.
-- Assign the hardest/longest run to the best weather window of the week.
+- Move only easy runs to get better weather.
 - Never schedule more than one run on the same day.`,
         messages:[
-          {role:'user',content:`Training for Greensprings 24 (100 miles, Oct 24 2026, flat 2.215mi loops).
+          {role:'user',content:`Training for James River 50 (50 miles, Apr 10 2027, five hilly 10-mile trail loops, 8am start).
 Week ${curIdx+1} of ${PLAN.length} · Phase: ${week.phase} · Target: ${week.miles} miles
 
 Runs to schedule (EXACTLY these ${Object.entries(week.workouts).filter(([k,v])=>k!=='focus'&&v!=='Rest').length}, no more, no less):
-${Object.entries(week.workouts).filter(([k,v])=>k!=='focus'&&v!=='Rest').map(([,v])=>'- '+v).join('\n')}
+${Object.entries(week.workouts).filter(([k,v])=>k!=='focus'&&v!=='Rest')
+  .map(([k,v])=>'- '+k+': '+v).join('\n')}
 
 Recent Strava: ${recentStr}
 
@@ -868,7 +782,7 @@ function defaultWorkoutsForWeek(weekIdx) {
     if (planned[dateStr]) return; // don't overwrite manual entries
     const raw = week.workouts[dayName];
     if (!raw || raw === 'Rest') return; // skip rest days
-    const typeMatch = raw.match(/^(Easy|LSD|B2B|Tempo|Race-Sim|Night|Walk|Strength)/);
+    const typeMatch = raw.match(/^(Easy|LSD|B2B|Tempo|Race-Sim|Night|Walk|Strength|RACE)/);
     const distMatch = raw.match(/(\d+(?:\.\d+)?)\s*miles?/i) || raw.match(/\s(\d+)$/);
     planned[dateStr] = {
       type: typeMatch ? typeMatch[1] : 'Easy',
@@ -896,7 +810,7 @@ function lockAllWeeks() {
   btn.disabled = true; btn.textContent = 'Locking...';
   PLAN.forEach((_, i) => defaultWorkoutsForWeek(i));
   renderMacroTable();
-  btn.disabled = false; btn.textContent = '✓ All 20 Weeks Locked';
+  btn.disabled = false; btn.textContent = '✓ All ' + PLAN.length + ' Weeks Locked';
   btn.style.color = 'var(--accent3)'; btn.style.borderColor = 'var(--accent3)';
   setTimeout(() => {
     btn.textContent = '⬇ Lock Full Plan';
@@ -905,14 +819,7 @@ function lockAllWeeks() {
 }
 
 // ── INIT ──────────────────────────────────────────────────
-// ── PLAN VERSION GUARD ───────────────────────────────────
-// When the plan changes, clear stale saved workouts so old dates don't bleed into new weeks
-const PLAN_VERSION = '2026-06-07-v1';
-if (localStorage.getItem('plan_version') !== PLAN_VERSION) {
-  localStorage.removeItem('planned_workouts');
-  localStorage.setItem('plan_version', PLAN_VERSION);
-}
-
+// (nav.js clears stale saved workouts when the plan version changes)
 renderNav('planner');
 renderPhaseTabs();
 renderMacroTable();
