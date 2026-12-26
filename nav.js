@@ -121,10 +121,10 @@ const TRAINING_PLAN = [
   {phase:'build', miles:29, key:'Long run 16', workouts:{Sun:'Rest',Mon:'LSD 16',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 4', focus:'Back to your spring 2026 long-run range. Keep it easy and keep eating.'}},
   {phase:'build', miles:33, key:'Long run 18', workouts:{Sun:'Rest',Mon:'LSD 18',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 5', focus:'Matches your biggest recorded week of 2026. Protect sleep.'}},
   {phase:'build', miles:35, key:'Long run 20: 7pm start', workouts:{Sun:'Rest',Mon:'LSD 20',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 5', focus:'Start by 7pm. Expect about 4 hours, so carry full nutrition and a headlamp.'}},
-  {phase:'build', miles:27, key:'Easy week', workouts:{Sun:'Rest',Mon:'LSD 12',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 5', focus:'Recovery week. Absorb the build before the peak block.'}},
-  {phase:'peak', miles:37, key:'Long run 22: 7pm start', workouts:{Sun:'Rest',Mon:'LSD 22',Tue:'Easy 8',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 4', focus:'Start by 7pm. Tuesday on tired legs is the point, but keep it slow.'}},
-  {phase:'peak', miles:40, key:'CHECKPOINT: long run 24, 7pm start', workouts:{Sun:'Rest',Mon:'LSD 24',Tue:'Easy 8',Wed:'Rest',Thu:'Easy 3',Fri:'Rest',Sat:'Easy 5', focus:'Checkpoint week. If you cannot finish the 24 healthy, switch to the 50K on April 10.'}},
-  {phase:'peak', miles:36, key:'28 on SATURDAY, in daylight', workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'LSD 28', focus:'Dress rehearsal on Saturday. Use hilly trails, a morning start, race shoes and race food.'}},
+  {phase:'build', miles:32, key:'Long run 22: 7pm start, before India', workouts:{Sun:'Rest',Mon:'LSD 22',Tue:'Easy 6',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Rest', focus:'Longest run before the India trip. Start by 7pm. You leave Saturday, Feb 27.'}},
+  {phase:'build', miles:12, key:'India: easy week', workouts:{Sun:'Rest',Mon:'Rest',Tue:'Easy 4',Wed:'Rest',Thu:'Easy 4',Fri:'Rest',Sat:'Easy 4', focus:'India week. Run 3–5 easy miles when you can and do not make up what you miss.'}},
+  {phase:'build', miles:23, key:'Home from India, long run 16 on SATURDAY', workouts:{Sun:'Rest',Mon:'Rest',Tue:'Rest',Wed:'Easy 4',Thu:'Easy 3',Fri:'Rest',Sat:'LSD 16', focus:'Land Monday and rest. Shake off the jet lag, then run 16 in daylight on Saturday.'}},
+  {phase:'peak', miles:36, key:'CHECKPOINT: 28 on SATURDAY, in daylight', workouts:{Sun:'Rest',Mon:'Easy 8',Tue:'Rest',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'LSD 28', focus:'Checkpoint and dress rehearsal on Saturday. Use hilly trails, a morning start, race shoes and race food. If it goes badly, run the 50K on April 10.'}},
   {phase:'taper', miles:26, key:'Easy week', workouts:{Sun:'Easy 6',Mon:'Rest',Tue:'Easy 5',Wed:'Rest',Thu:'Easy 5',Fri:'Rest',Sat:'Easy 10', focus:'Recover from the 28. No Monday long run this week.'}},
   {phase:'taper', miles:28, key:'Last long run 16', workouts:{Sun:'Rest',Mon:'LSD 16',Tue:'Easy 4',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'Easy 8', focus:'Last long run. Finalize shoes, food and drop bag.'}},
   {phase:'race', miles:54, key:'JAMES RIVER 50', workouts:{Sun:'Rest',Mon:'Easy 4',Tue:'Rest',Wed:'Rest',Thu:'Rest',Fri:'Rest',Sat:'RACE 50', focus:'Race day April 10, 8am at James River State Park. Five 10-mile loops, 16-hour cutoff, hike every climb.'}},
@@ -143,7 +143,7 @@ function getPlanWeekForDate(weekStart) {
 }
 
 // Clear stale planned_workouts whenever the plan changes — runs on every page
-const _PLAN_VERSION = '2026-12-27-v1';
+const _PLAN_VERSION = '2026-12-27-v2';
 if (localStorage.getItem('plan_version') !== _PLAN_VERSION) {
   localStorage.removeItem('planned_workouts');
   localStorage.setItem('plan_version', _PLAN_VERSION);
