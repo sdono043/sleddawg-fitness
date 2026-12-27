@@ -9,6 +9,7 @@ Personal training dashboard and HIIT workout generator, hosted on GitHub Pages.
 - **Dashboard** — Connects to Strava, shows activity stats, pace trend chart, calendar, and route map. AI-generates a personalized 7-day training plan.
 - **Planner** — 15-week training plan targeting the James River 50 (50 miles, Apr 10 2027). AI-tunes the current week based on recent Strava activity and weather.
 - **Scorecard** — Weekly plan vs. actual mileage breakdown with streak tracking.
+- **Recovery** (private) — Sleep, resting heart rate and HRV on the Scorecard, visible only to the signed-in owner. See [docs/health-feed.md](docs/health-feed.md).
 - **HIIT Generator** — AI-generates CrossFit-style workouts based on time available and focus area (upper/lower/full body). Tracks workout history and avoids repeating recent sessions.
 
 ## For friends

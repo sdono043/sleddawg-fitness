@@ -131,7 +131,31 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .empty-state{text-align:center;padding:2rem;color:var(--text3);font-family:'DM Mono',monospace;font-size:0.75rem;}
 
+  /* RECOVERY */
+  .rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .rec-card{min-width:0;}
+  .rec-card .sb-label,.rec-note,.rec-readout,.rec-table{color:var(--text2);}
+  .rec-card .sb-value small{font-size:1rem;font-weight:600;color:var(--text2);}
+  .rec-card svg{display:block;width:100%;margin-top:0.75rem;}
+  .rec-delta,.rec-note,.rec-readout,.rec-table{font-family:'DM Mono',monospace;font-size:0.7rem;line-height:1.6;}
+  .rec-delta.better{color:var(--accent);}
+  .rec-delta.worse{color:var(--red);}
+  .rec-delta.neutral{color:var(--text2);}
+  .rec-readout{display:flex;justify-content:space-between;margin-top:0.25rem;}
+  .rec-table{margin-top:1rem;}
+  .rec-table summary{cursor:pointer;}
+  .rec-table table{width:100%;border-collapse:collapse;margin-top:0.5rem;}
+  .rec-table th,.rec-table td{text-align:right;font-weight:400;padding:0.35rem 0;border-bottom:1px solid var(--border);}
+  .rec-table th:first-child{text-align:left;white-space:nowrap;}
+  .rec-link{background:none;border:none;color:var(--text2);cursor:pointer;font-family:'DM Mono',monospace;font-size:0.7rem;padding:0.4rem;}
+  .rec-link:hover{color:var(--accent);}
+  .rec-form{display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;}
+  .rec-form input,.rec-form button{background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:0.5rem 0.75rem;font-size:1rem;font-family:inherit;}
+  .rec-form button{cursor:pointer;}
+
   @media(max-width:768px){
+    .rec-grid{grid-template-columns:1fr;}
+    #recovery-root .panel-badge{display:none;}
     .score-hero{grid-template-columns:1fr 1fr;}
     .grid-2{grid-template-columns:1fr;}
     .day-row{grid-template-columns:70px 50px 1fr 60px;}
@@ -170,6 +194,9 @@
     </div>
   </div>
   <div id="plan-bar-empty" style="display:none;margin-bottom:1.5rem;padding:0.75rem 1.25rem;background:var(--surface);border:1px solid var(--border);font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--text3)">Week outside training plan — no mileage target set.</div>
+
+  <!-- RECOVERY (filled by recovery.js after sign-in; stays empty for everyone else) -->
+  <div id="recovery-root"></div>
 
   <!-- LOADING -->
   <div id="sc-loading" class="loading"><div class="spinner"></div><span>Loading your Strava data...</span></div>
@@ -243,6 +270,8 @@
     </div>
 
   </div>
+
+  <div id="recovery-login"></div>
 </main>
 
 <script src="local-config.js" onerror="void 0"></script>
@@ -811,5 +840,6 @@ function renderHistoryChart() {
 renderNav('scorecard');
 loadScorecard();
 </script>
+<script src="recovery.js"></script>
 </body>
 </html>

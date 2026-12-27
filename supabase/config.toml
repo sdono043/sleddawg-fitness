@@ -1,0 +1,14 @@
+project_id = "sleddawg-fitness"
+
+# Local-stack settings. The hosted project's sign-up switch is set in the
+# dashboard: Authentication > Sign In / Providers.
+[auth]
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = false
+
+# The function checks its own token, because an iPhone Shortcut has no login.
+[functions.daily-health]
+verify_jwt = false
